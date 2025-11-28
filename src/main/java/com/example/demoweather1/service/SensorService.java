@@ -60,10 +60,13 @@ public class SensorService {
 
     ResponseDto getAverageForAll(SENSOR_TYPE type, List<Sensor> sensors) {
         double total = 0;
+        double average = 0;
         for (Sensor sensor : sensors) {
             total += sensor.getValue();
         }
-        double average = total / sensors.size();
+        if (!sensors.isEmpty()) {
+            average = total / sensors.size();
+        }
         return new ResponseDto(type, average);
     }
 
