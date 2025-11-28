@@ -22,7 +22,7 @@ unique ID and that each sensor produces the same weather metrics.
 
 ### Building the Project
 
-To build the project, run the following command:\
+To build the project, run the following command:
 
 ```sh
 ./mvnw clean package
@@ -38,6 +38,8 @@ To build the project, run the following command:\
 
 ## Running the Application
 You can run the application using Maven Wrapper
+
+Ensure Postres is running locally and that the configureation matches `appplication.properties`
 
 ```sh
 ./mvnw spring-boot:run
