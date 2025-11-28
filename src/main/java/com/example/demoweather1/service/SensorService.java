@@ -22,14 +22,17 @@ public class SensorService {
         return sensorDto;
     }
 
-    public SensorDto report(String sensorId) {
+    public SensorDto sensor(String sensorId) {
+        double average = getAverageMetricBySensor(sensorId);
+        return new SensorDto(sensorId, SENSOR_TYPE.TEMPERATURE, average);
+    }
+
+    private double getAverageMetricBySensor(String sensorId) {
         List<Sensor> sensors = sensorRepository.findBySensorId(sensorId);
         double total = 0;
         for (Sensor sensor : sensors) {
-            System.out.println(sensor);
             total += sensor.getValue();
         }
-        double average = total / sensors.size();
-        return new SensorDto(sensorId, SENSOR_TYPE.TEMPERATURE, average);
+        return total / sensors.size();
     }
 }
