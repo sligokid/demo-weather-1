@@ -1,5 +1,6 @@
 package com.example.demoweather1.service;
 
+import com.example.demoweather1.repository.dto.ResponseDto;
 import com.example.demoweather1.repository.dto.SENSOR_TYPE;
 import com.example.demoweather1.repository.dto.SensorDto;
 import com.example.demoweather1.repository.entity.Sensor;
@@ -19,8 +20,7 @@ class SensorServiceTest {
         sensors.add(new Sensor("111", SENSOR_TYPE.TEMPERATURE, 100, LocalDate.parse("2025-11-28")));
         SensorService sensorService = new SensorService();
 
-        List<SensorDto> r = sensorService.getAverageMetricBySensorId("111", sensors);
-        assertEquals("111", r.get(0).sid());
+        List<ResponseDto> r = sensorService.getAverageMetricBySensorId("111", sensors);
         assertEquals(100, r.get(0).value());
     }
 
@@ -32,9 +32,8 @@ class SensorServiceTest {
 
         SensorService sensorService = new SensorService();
 
-        List<SensorDto> r = sensorService.getAverageMetricBySensorId("111", sensors);
+        List<ResponseDto> r = sensorService.getAverageMetricBySensorId("111", sensors);
         assertEquals(1, r.size());
-        assertEquals("111", r.get(0).sid());
         assertEquals(200, r.get(0).value());
     }
 
@@ -46,13 +45,11 @@ class SensorServiceTest {
 
         SensorService sensorService = new SensorService();
 
-        List<SensorDto> r = sensorService.getAverageMetricBySensorId("111", sensors);
+        List<ResponseDto> r = sensorService.getAverageMetricBySensorId("111", sensors);
         assertEquals(2, r.size());
-        assertEquals("111", r.get(0).sid());
-        assertEquals(300, r.get(0).value());
+        assertEquals(100, r.get(0).value());
 
-        assertEquals("111", r.get(1).sid());
-        assertEquals(100, r.get(1).value());
+        assertEquals(300, r.get(1).value());
     }
 
     @Test
@@ -64,13 +61,12 @@ class SensorServiceTest {
 
         SensorService sensorService = new SensorService();
 
-        List<SensorDto> r = sensorService.getAverageMetricBySensorId("111", sensors);
+        List<ResponseDto> r = sensorService.getAverageMetricBySensorId("111", sensors);
         assertEquals(2, r.size());
-        assertEquals("111", r.get(0).sid());
+
         assertEquals(SENSOR_TYPE.TEMPERATURE, r.get(0).sensorType());
         assertEquals(400, r.get(0).value());
 
-        assertEquals("111", r.get(1).sid());
         assertEquals(SENSOR_TYPE.HUMIDITY, r.get(1).sensorType());
         assertEquals(300, r.get(1).value());
     }

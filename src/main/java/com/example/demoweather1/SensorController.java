@@ -1,5 +1,6 @@
 package com.example.demoweather1;
 
+import com.example.demoweather1.repository.dto.ResponseDto;
 import com.example.demoweather1.repository.dto.SENSOR_TYPE;
 import com.example.demoweather1.repository.dto.SensorDto;
 import com.example.demoweather1.service.SensorService;
@@ -25,7 +26,7 @@ public class SensorController {
     }
 
     @GetMapping("/sensor")
-    public List<SensorDto> averageMetricForSensor(@RequestParam("sensorId") String sensorId, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
+    public List<ResponseDto> averageMetricForSensor(@RequestParam("sensorId") String sensorId, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
         return sensorService.sensor(sensorId, from, to);
     }
 

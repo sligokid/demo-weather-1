@@ -1,6 +1,7 @@
 package com.example.demoweather1.service;
 
 import com.example.demoweather1.repository.SensorRepository;
+import com.example.demoweather1.repository.dto.ResponseDto;
 import com.example.demoweather1.repository.dto.SENSOR_TYPE;
 import com.example.demoweather1.repository.dto.SensorDto;
 import com.example.demoweather1.repository.entity.Sensor;
@@ -8,10 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 public class SensorService {
@@ -25,14 +23,14 @@ public class SensorService {
         return sensorDto;
     }
 
-    public List<SensorDto> sensor(String sensorId, LocalDate from, LocalDate to) {
+    public List<ResponseDto> sensor(String sensorId, LocalDate from, LocalDate to) {
         List<Sensor> sensors = sensorRepository.findBySensorIdAndDateBetween(sensorId, from, to);
         return getAverageMetricBySensorId(sensorId, sensors);
     }
 
-    List<SensorDto> getAverageMetricBySensorId(String sensorId, List<Sensor> sensors) {
-        Map<SENSOR_TYPE, List<Sensor>> typeToSensor = new HashMap<>();
-        List<SensorDto> sensorDtos = new ArrayList<>();
+    List<ResponseDto> getAverageMetricBySensorId(String sensorId, List<Sensor> sensors) {
+        Map<SENSOR_TYPE, List<Sensor>> typeToSensor = new LinkedHashMap<>();
+        List<ResponseDto> sensorDtos = new ArrayList<>();
         
         for (Sensor sensor : sensors) {
             SENSOR_TYPE sensorType = sensor.getSensorType();
@@ -46,7 +44,7 @@ public class SensorService {
             for (Sensor sensor : entry.getValue()) {
                 total += sensor.getValue();
             }
-            SensorDto dto = new SensorDto(sensorId, entry.getKey(), total / entry.getValue().size());
+            ResponseDto dto = new ResponseDto(entry.getKey(), total / entry.getValue().size());
             sensorDtos.add(dto);
         }
         return sensorDtos;
