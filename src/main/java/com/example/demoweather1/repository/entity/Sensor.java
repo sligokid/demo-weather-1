@@ -1,9 +1,9 @@
 package com.example.demoweather1.repository.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.example.demoweather1.repository.dto.SENSOR_TYPE;
+import com.example.demoweather1.repository.dto.SensorDto;
+import jakarta.persistence.*;
+import org.hibernate.annotations.Type;
 
 import java.time.LocalDate;
 
@@ -16,7 +16,8 @@ public class Sensor {
 
     private String sensorId;
 
-    private String sensorType;
+    @Enumerated(EnumType.STRING)
+    private SENSOR_TYPE sensorType;
 
     private double value;
 
@@ -25,7 +26,7 @@ public class Sensor {
     public Sensor() {
     }
 
-    public Sensor(String sensorId, String sensorType, double value, LocalDate date) {
+    public Sensor(String sensorId, SENSOR_TYPE sensorType, double value, LocalDate date) {
         this.sensorId = sensorId;
         this.sensorType = sensorType;
         this.value = value;
