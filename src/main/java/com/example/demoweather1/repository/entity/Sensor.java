@@ -18,14 +18,14 @@ public class Sensor {
 
     private String sensorType;
 
-    private long value;
+    private double value;
 
     private LocalDate date;
 
     public Sensor() {
     }
 
-    public Sensor(String sensorId, String sensorType, long value, LocalDate date) {
+    public Sensor(String sensorId, String sensorType, double value, LocalDate date) {
         this.sensorId = sensorId;
         this.sensorType = sensorType;
         this.value = value;
