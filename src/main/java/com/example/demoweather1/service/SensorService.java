@@ -1,6 +1,7 @@
 package com.example.demoweather1.service;
 
 import com.example.demoweather1.repository.SensorRepository;
+import com.example.demoweather1.repository.entity.Sensor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,7 +12,9 @@ public class SensorService {
     private SensorRepository sensorRepository;
 
     public String register() {
-        return sensorRepository.save();
+        Sensor sensor = new Sensor();
+        sensor.setSensorName("My Sensor");
+        return sensorRepository.save(sensor);
     }
 
 
