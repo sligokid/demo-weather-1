@@ -53,17 +53,17 @@ public class SensorService {
     }
 
     public SensorDto metric(SENSOR_TYPE type, LocalDate from, LocalDate to) {
-        double average = getAverageValueByType(type, from, to);
-        return new SensorDto("", type, average);
+        List<Sensor> sensors = sensorRepository.findBySensorTypeAndDateBetween(type, from, to);
+        return getAverageForAll(type, sensors);
     }
 
-    private double getAverageValueByType(SENSOR_TYPE type, LocalDate from, LocalDate to) {
-        List<Sensor> sensors = sensorRepository.findBySensorTypeAndDateBetween(type, from, to);
+    SensorDto getAverageForAll(SENSOR_TYPE type, List<Sensor> sensors) {
         double total = 0;
         for (Sensor sensor : sensors) {
             total += sensor.getValue();
         }
-        return total / sensors.size();
+        double average = total / sensors.size();
+        return new SensorDto("", type, average);
     }
 
 

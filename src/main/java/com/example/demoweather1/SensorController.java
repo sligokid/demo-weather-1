@@ -25,12 +25,12 @@ public class SensorController {
     }
 
     @GetMapping("/sensor")
-    public List<SensorDto> sensor(@RequestParam("sensorId") String sensorId, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
+    public List<SensorDto> averageMetricForSensor(@RequestParam("sensorId") String sensorId, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
         return sensorService.sensor(sensorId, from, to);
     }
 
     @GetMapping("/metric")
-    public SensorDto metric(@RequestParam("type")SENSOR_TYPE type, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
+    public SensorDto averageMetricAllSensors(@RequestParam("type")SENSOR_TYPE type, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
         return sensorService.metric(type, from, to);
     }
 
