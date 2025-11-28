@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
+
 
 @RestController
 public class SensorController {
@@ -22,8 +24,8 @@ public class SensorController {
     }
 
     @GetMapping("/sensor")
-    public SensorDto sensor(@RequestParam("sensorId") String sensorId) {
-        return sensorService.sensor(sensorId);
+    public SensorDto sensor(@RequestParam("sensorId") String sensorId, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
+        return sensorService.sensor(sensorId, from, to);
     }
 
     @GetMapping("/metric")

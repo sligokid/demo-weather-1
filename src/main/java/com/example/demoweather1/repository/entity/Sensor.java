@@ -1,9 +1,7 @@
 package com.example.demoweather1.repository.entity;
 
 import com.example.demoweather1.repository.dto.SENSOR_TYPE;
-import com.example.demoweather1.repository.dto.SensorDto;
 import jakarta.persistence.*;
-import org.hibernate.annotations.Type;
 
 import java.time.LocalDate;
 
@@ -35,6 +33,10 @@ public class Sensor {
 
     public double getValue() {
         return value;
+    }
+
+    public SENSOR_TYPE getSensorType() {
+        return sensorType;
     }
 }
 
