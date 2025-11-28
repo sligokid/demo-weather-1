@@ -29,8 +29,8 @@ public class SensorController {
     }
 
     @GetMapping("/metric")
-    public SensorDto metric(@RequestParam("type")SENSOR_TYPE type) {
-        return sensorService.metric(type);
+    public SensorDto metric(@RequestParam("type")SENSOR_TYPE type, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
+        return sensorService.metric(type, from, to);
     }
 
 

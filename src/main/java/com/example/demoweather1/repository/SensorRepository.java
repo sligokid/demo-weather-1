@@ -14,6 +14,6 @@ public interface SensorRepository
 
     List<Sensor> findBySensorIdAndDateBetween(String sensorId, LocalDate from, LocalDate to);
 
-    List<Sensor> findBySensorType(SENSOR_TYPE sensorType);
+    List<Sensor> findBySensorTypeAndDateBetween(SENSOR_TYPE sensorType, LocalDate from, LocalDate to);
 }
 
