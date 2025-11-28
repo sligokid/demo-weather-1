@@ -35,4 +35,14 @@ public class SensorService {
         }
         return total / sensors.size();
     }
+
+    public SensorDto metric(SENSOR_TYPE type) {
+        List<Sensor> sensors = sensorRepository.findBySensorType(type);
+        double total = 0;
+        for (Sensor sensor : sensors) {
+            total += sensor.getValue();
+        }
+        double average = total / sensors.size();
+        return new SensorDto("", type, average);
+    }
 }

@@ -1,5 +1,6 @@
 package com.example.demoweather1;
 
+import com.example.demoweather1.repository.dto.SENSOR_TYPE;
 import com.example.demoweather1.repository.dto.SensorDto;
 import com.example.demoweather1.service.SensorService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,5 +25,11 @@ public class SensorController {
     public SensorDto sensor(@RequestParam("sid") String sensorid) {
         return sensorService.sensor(sensorid);
     }
+
+    @GetMapping("/metric")
+    public SensorDto metric(@RequestParam("type")SENSOR_TYPE type) {
+        return sensorService.metric(type);
+    }
+
 
 }
