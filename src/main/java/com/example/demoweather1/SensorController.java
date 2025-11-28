@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
+import java.util.List;
 
 
 @RestController
@@ -24,7 +25,7 @@ public class SensorController {
     }
 
     @GetMapping("/sensor")
-    public SensorDto sensor(@RequestParam("sensorId") String sensorId, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
+    public List<SensorDto> sensor(@RequestParam("sensorId") String sensorId, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
         return sensorService.sensor(sensorId, from, to);
     }
 

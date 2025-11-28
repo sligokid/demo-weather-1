@@ -8,7 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class SensorService {
@@ -22,20 +25,31 @@ public class SensorService {
         return sensorDto;
     }
 
-    public SensorDto sensor(String sensorId, LocalDate from, LocalDate to) {
-        return getAverageMetricBySensor(sensorId, from, to);
+    public List<SensorDto> sensor(String sensorId, LocalDate from, LocalDate to) {
+        List<Sensor> sensors = sensorRepository.findBySensorIdAndDateBetween(sensorId, from, to);
+        return getAverageMetricBySensorId(sensorId, sensors);
     }
 
-    private SensorDto getAverageMetricBySensor(String sensorId, LocalDate from, LocalDate to) {
-        List<Sensor> sensors = sensorRepository.findBySensorIdAndDateBetween(sensorId, from, to);
-        double total = 0;
-        SENSOR_TYPE sensorType = null;
+    List<SensorDto> getAverageMetricBySensorId(String sensorId, List<Sensor> sensors) {
+        Map<SENSOR_TYPE, List<Sensor>> typeToSensor = new HashMap<>();
+        List<SensorDto> sensorDtos = new ArrayList<>();
+        
         for (Sensor sensor : sensors) {
-            sensorType = sensor.getSensorType();
-            total += sensor.getValue();
+            SENSOR_TYPE sensorType = sensor.getSensorType();
+            List<Sensor> sensorsByType = typeToSensor.getOrDefault(sensorType, new ArrayList<>());
+            sensorsByType.add(sensor);
+            typeToSensor.put(sensorType, sensorsByType);
         }
-        double average = total / sensors.size();
-        return new SensorDto(sensorId, sensorType, average);
+        
+        for (Map.Entry<SENSOR_TYPE, List<Sensor>> entry : typeToSensor.entrySet()) {
+            double total = 0;
+            for (Sensor sensor : entry.getValue()) {
+                total += sensor.getValue();
+            }
+            SensorDto dto = new SensorDto(sensorId, entry.getKey(), total / entry.getValue().size());
+            sensorDtos.add(dto);
+        }
+        return sensorDtos;
     }
 
     public SensorDto metric(SENSOR_TYPE type, LocalDate from, LocalDate to) {
