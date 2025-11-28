@@ -12,24 +12,20 @@ public class Sensor {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    private String sensorName;
+    private String sensorId;
 
-    public void setId(Long id) {
-        this.id = id;
+    private String sensorType;
+
+    private long value;
+
+    public Sensor() {
     }
 
-    public Long getId() {
-        return id;
+    public Sensor(String sensorId, String sensorType, long value) {
+        this.sensorId = sensorId;
+        this.sensorType = sensorType;
+        this.value = value;
     }
-
-    public String getSensorName() {
-        return sensorName;
-    }
-
-    public void setSensorName(String sensorName) {
-        this.sensorName = sensorName;
-    }
-
 
 }
 

@@ -12,11 +12,8 @@ public class SensorService {
     private SensorRepository sensorRepository;
 
     public Sensor register() {
-        Sensor sensor = new Sensor();
-        sensor.setSensorName("My Sensor");
+        Sensor sensor = new Sensor("my-sensor-id", "my-type", 100);
         return sensorRepository.save(sensor);
     }
-
-
 
 }
