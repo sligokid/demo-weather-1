@@ -22,8 +22,8 @@ public class SensorController {
     }
 
     @GetMapping("/sensor")
-    public SensorDto sensor(@RequestParam("sid") String sensorid) {
-        return sensorService.sensor(sensorid);
+    public SensorDto sensor(@RequestParam("sensorId") String sensorId) {
+        return sensorService.sensor(sensorId);
     }
 
     @GetMapping("/metric")
