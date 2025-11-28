@@ -5,6 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import java.time.LocalDate;
+
 @Entity
 public class Sensor {
 
@@ -18,13 +20,16 @@ public class Sensor {
 
     private long value;
 
+    private LocalDate date;
+
     public Sensor() {
     }
 
-    public Sensor(String sensorId, String sensorType, long value) {
+    public Sensor(String sensorId, String sensorType, long value, LocalDate date) {
         this.sensorId = sensorId;
         this.sensorType = sensorType;
         this.value = value;
+        this.date = date;
     }
 
 }

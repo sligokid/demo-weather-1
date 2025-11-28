@@ -5,6 +5,8 @@ import com.example.demoweather1.repository.entity.Sensor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+
 @Service
 public class SensorService {
 
@@ -12,7 +14,7 @@ public class SensorService {
     private SensorRepository sensorRepository;
 
     public Sensor register() {
-        Sensor sensor = new Sensor("my-sensor-id", "my-type", 100);
+        Sensor sensor = new Sensor("my-sensor-id", "my-type", 100, LocalDate.now());
         return sensorRepository.save(sensor);
     }
 
