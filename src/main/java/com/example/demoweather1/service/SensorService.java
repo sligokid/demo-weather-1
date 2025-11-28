@@ -9,7 +9,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class SensorService {
@@ -31,14 +34,14 @@ public class SensorService {
     List<ResponseDto> getAverageMetricBySensorId(String sensorId, List<Sensor> sensors) {
         Map<SENSOR_TYPE, List<Sensor>> typeToSensor = new LinkedHashMap<>();
         List<ResponseDto> sensorDtos = new ArrayList<>();
-        
+
         for (Sensor sensor : sensors) {
             SENSOR_TYPE sensorType = sensor.getSensorType();
             List<Sensor> sensorsByType = typeToSensor.getOrDefault(sensorType, new ArrayList<>());
             sensorsByType.add(sensor);
             typeToSensor.put(sensorType, sensorsByType);
         }
-        
+
         for (Map.Entry<SENSOR_TYPE, List<Sensor>> entry : typeToSensor.entrySet()) {
             double total = 0;
             for (Sensor sensor : entry.getValue()) {
@@ -50,18 +53,18 @@ public class SensorService {
         return sensorDtos;
     }
 
-    public SensorDto metric(SENSOR_TYPE type, LocalDate from, LocalDate to) {
+    public ResponseDto metric(SENSOR_TYPE type, LocalDate from, LocalDate to) {
         List<Sensor> sensors = sensorRepository.findBySensorTypeAndDateBetween(type, from, to);
         return getAverageForAll(type, sensors);
     }
 
-    SensorDto getAverageForAll(SENSOR_TYPE type, List<Sensor> sensors) {
+    ResponseDto getAverageForAll(SENSOR_TYPE type, List<Sensor> sensors) {
         double total = 0;
         for (Sensor sensor : sensors) {
             total += sensor.getValue();
         }
         double average = total / sensors.size();
-        return new SensorDto("", type, average);
+        return new ResponseDto(type, average);
     }
 
 

@@ -31,7 +31,7 @@ public class SensorController {
     }
 
     @GetMapping("/metric")
-    public SensorDto averageMetricAllSensors(@RequestParam("type")SENSOR_TYPE type, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
+    public ResponseDto averageMetricAllSensors(@RequestParam("type") SENSOR_TYPE type, @RequestParam("from") LocalDate from, @RequestParam("to") LocalDate to) {
         return sensorService.metric(type, from, to);
     }
 
