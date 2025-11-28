@@ -33,5 +33,8 @@ public class Sensor {
         this.date = date;
     }
 
+    public double getValue() {
+        return value;
+    }
 }
 

@@ -20,4 +20,9 @@ public class SensorController {
         return sensorService.register(sensorDto);
     }
 
+    @GetMapping("/report")
+    public SensorDto report() {
+        return sensorService.report();
+    }
+
 }
