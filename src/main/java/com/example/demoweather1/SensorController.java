@@ -1,5 +1,6 @@
 package com.example.demoweather1;
 
+import com.example.demoweather1.repository.entity.Sensor;
 import com.example.demoweather1.service.SensorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +14,7 @@ public class SensorController {
     private SensorService sensorService;
 
     @GetMapping("/register")
-    public String register() {
+    public Sensor register() {
         return sensorService.register();
     }
 

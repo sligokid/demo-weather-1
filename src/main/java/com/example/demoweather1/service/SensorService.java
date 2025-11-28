@@ -11,7 +11,7 @@ public class SensorService {
     @Autowired
     private SensorRepository sensorRepository;
 
-    public String register() {
+    public Sensor register() {
         Sensor sensor = new Sensor();
         sensor.setSensorName("My Sensor");
         return sensorRepository.save(sensor);
